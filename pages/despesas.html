@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Despesas • Financeiro do Entregador</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="app-content">
+      <header class="app-header">
+        <div class="container">
+          <h1 class="app-title">Despesas</h1>
+          <p class="app-subtitle">Controle vencimentos, status e forma de pagamento (conta ou cartão).</p>
+        </div>
+      </header>
+
+      <main class="container" data-page="despesas">
+    <section class="card">
+      <h2 class="card-title">Adicionar despesa</h2>
+
+      <form class="form" id="formDespesa">
+        <div class="row">
+          <label>
+            Vencimento
+            <input type="date" id="vencimentoDespesa" required>
+          </label>
+          <label>
+            Valor (R$)
+            <input type="number" id="valorDespesa" inputmode="decimal" min="0" step="0.01" placeholder="Ex.: 12,00" required>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>
+            Categoria
+            <select id="categoriaDespesa" required>
+              <option value="Combustível">Combustível</option>
+              <option value="Alimentação">Alimentação</option>
+              <option value="Manutenção">Manutenção</option>
+              <option value="Equipamentos">Equipamentos</option>
+              <option value="Internet/Telefone">Internet/Telefone</option>
+              <option value="Impostos/Taxas">Impostos/Taxas</option>
+              <option value="Outros">Outros</option>
+            </select>
+          </label>
+          <label>
+            Status
+            <select id="statusDespesa" required>
+              <option value="unpaid">Não pago</option>
+              <option value="paid">Pago</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>
+            Pagar com
+            <select id="tipoPagamentoDespesa" required>
+              <option value="account">Conta</option>
+              <option value="card">Cartão de crédito</option>
+            </select>
+          </label>
+          <label>
+            Conta (se aplicável)
+            <select id="contaDespesa"></select>
+          </label>
+        </div>
+
+        <label id="wrapCartaoDespesa" style="display:none;">
+          Cartão (se aplicável)
+          <select id="cartaoDespesa"></select>
+        </label>
+
+        <label>
+          Observação (opcional)
+          <textarea id="obsDespesa" placeholder="Ex.: parcela, troca de óleo, pneu..."></textarea>
+        </label>
+
+        <div class="row">
+          <button type="submit" class="btn">Salvar despesa</button>
+          <button type="button" class="btn btn-tertiary" id="btnLimparDespesas">Limpar formulário</button>
+        </div>
+
+        <div class="message is-hidden" id="msgDespesa" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Alertas</h2>
+      <div class="row">
+        <div class="metric">
+          <div class="metric-label">Atrasadas</div>
+          <div class="metric-value" id="qtdAtrasadas">0</div>
+          <div class="muted">não pagas</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Próximas (7 dias)</div>
+          <div class="metric-value" id="qtdProximas">0</div>
+          <div class="muted">não pagas</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Despesas por categoria (%)</h2>
+      <div style="height: 220px;">
+        <canvas id="chartDespesasCategoria" style="width: 100%; height: 220px;"></canvas>
+      </div>
+      <div class="table-wrap" style="margin-top: 10px;">
+        <table aria-label="Tabela de despesas por categoria">
+          <thead>
+            <tr>
+              <th>Categoria</th>
+              <th>Valor</th>
+              <th>%</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyDespesasCategoria"></tbody>
+        </table>
+      </div>
+      <p class="muted" id="despesasCategoriaVazio" style="display:none;">Sem despesas para exibir.</p>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Lista de despesas</h2>
+      <div class="pill" id="despesasResumoPill">0 despesas</div>
+      <ul class="list" id="listaDespesas"></ul>
+      <p class="muted" id="despesasVazio" style="display:none;">Nenhuma despesa registrada ainda.</p>
+    </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="container">
+          <p>Sem login • Dados salvos no seu navegador (localStorage).</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/core.js" defer></script>
+  <script src="../assets/js/layout.js" defer></script>
+  <script src="../assets/js/storage.js" defer></script>
+  <script src="../assets/js/reports.js" defer></script>
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/pages/despesas.js" defer></script>
+</body>
+</html>
+
+

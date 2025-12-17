@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financeiro do Entregador</title>
+  <meta name="description" content="Sistema financeiro simples para registrar receitas e despesas, acompanhar saldo e relatórios.">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="app-content">
+      <header class="app-header">
+        <div class="container">
+          <h1 class="app-title">Dashboard</h1>
+          <p class="app-subtitle">Visão geral de receitas, despesas e saldo.</p>
+        </div>
+      </header>
+
+      <main class="container" id="page-dashboard" data-page="dashboard">
+        <section class="card">
+          <h2 class="card-title">Resumo rápido (hoje)</h2>
+
+          <div class="grid-3">
+            <div class="metric">
+              <div class="metric-label">Receitas</div>
+              <div class="metric-value" id="dashHojeGanhos">R$ 0,00</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Despesas</div>
+              <div class="metric-value" id="dashHojeDespesas">R$ 0,00</div>
+            </div>
+            <div class="metric metric-highlight">
+              <div class="metric-label">Saldo</div>
+              <div class="metric-value" id="dashHojeLucro">R$ 0,00</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Atalhos</h2>
+          <div class="actions">
+            <a class="btn" href="pages/receitas.html">Adicionar receita</a>
+            <a class="btn btn-secondary" href="pages/despesas.html">Adicionar despesa</a>
+            <a class="btn btn-tertiary" href="pages/relatorios.html">Ver relatórios</a>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Resumo do mês (até hoje)</h2>
+          <div class="grid-3">
+            <div class="metric">
+              <div class="metric-label">Receitas</div>
+              <div class="metric-value" id="dashMesGanhos">R$ 0,00</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Despesas</div>
+              <div class="metric-value" id="dashMesDespesas">R$ 0,00</div>
+            </div>
+            <div class="metric metric-highlight">
+              <div class="metric-label">Saldo</div>
+              <div class="metric-value" id="dashMesLucro">R$ 0,00</div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="container">
+          <p>Sem login • Dados salvos no seu navegador (localStorage).</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Core (vanilla JS, sem frameworks) -->
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/storage.js" defer></script>
+  <script src="assets/js/reports.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/pages/dashboard.js" defer></script>
+</body>
+</html>

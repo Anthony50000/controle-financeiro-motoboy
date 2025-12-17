@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desempenho Mensal • Financeiro do Entregador</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="app-content">
+      <header class="app-header">
+        <div class="container">
+          <h1 class="app-title">Desempenho</h1>
+          <p class="app-subtitle">Resumo do mês e comparação com o mês anterior.</p>
+        </div>
+      </header>
+
+      <main class="container" data-page="desempenho">
+    <section class="card">
+      <h2 class="card-title">Mês</h2>
+      <label>
+        Selecionar mês
+        <input type="month" id="mesDesempenho" required>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Resumo</h2>
+      <div class="grid-3">
+        <div class="metric">
+          <div class="metric-label">Receitas</div>
+          <div class="metric-value" id="dReceitas">R$ 0,00</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Despesas</div>
+          <div class="metric-value" id="dDespesas">R$ 0,00</div>
+        </div>
+        <div class="metric metric-highlight">
+          <div class="metric-label">Saldo</div>
+          <div class="metric-value" id="dSaldo">R$ 0,00</div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top: 10px;">
+        <div class="metric">
+          <div class="metric-label">Economia</div>
+          <div class="metric-value" id="dEconomia">R$ 0,00</div>
+          <div class="muted">Saldo positivo</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Variação vs mês anterior</div>
+          <div class="metric-value" id="dVarSaldo">R$ 0,00</div>
+          <div class="muted" id="dVarPct">0%</div>
+        </div>
+      </div>
+
+      <div class="message is-hidden" id="msgDesempenho" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Performance (últimos 6 meses)</h2>
+      <p class="muted">Barras: saldo mensal (receitas - despesas).</p>
+      <div style="height: 240px;">
+        <canvas id="chartPerformanceMes" style="width: 100%; height: 240px;"></canvas>
+      </div>
+    </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="container">
+          <p>Sem login • Dados salvos no seu navegador (localStorage).</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/core.js" defer></script>
+  <script src="../assets/js/layout.js" defer></script>
+  <script src="../assets/js/storage.js" defer></script>
+  <script src="../assets/js/reports.js" defer></script>
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/pages/desempenho.js" defer></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartões de Crédito • Financeiro do Entregador</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="app-content">
+      <header class="app-header">
+        <div class="container">
+          <h1 class="app-title">Cartões</h1>
+          <p class="app-subtitle">Cadastre cartões vinculados a uma conta e acompanhe limite.</p>
+        </div>
+      </header>
+
+      <main class="container" data-page="cartoes">
+    <section class="card">
+      <h2 class="card-title" id="tituloFormCartao">Adicionar cartão</h2>
+
+      <form class="form" id="formCartao">
+        <div class="row">
+          <label>
+            Conta vinculada
+            <select id="contaCartao" required></select>
+          </label>
+          <label>
+            Nome do cartão
+            <input type="text" id="nomeCartao" placeholder="Ex.: Nubank, Inter, C6" required>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>
+            Limite (R$)
+            <input type="number" id="limiteCartao" inputmode="decimal" step="0.01" placeholder="Ex.: 2000,00" required>
+          </label>
+          <label>
+            Limite usado (R$)
+            <input type="number" id="usadoCartao" inputmode="decimal" step="0.01" placeholder="Ex.: 350,00" value="0">
+          </label>
+        </div>
+
+        <label>
+          Dia de vencimento (1 a 28)
+          <input type="number" id="vencimentoCartao" min="1" max="28" value="10" required>
+        </label>
+
+        <div class="row">
+          <button type="submit" class="btn" id="btnSalvarCartao">Salvar</button>
+          <button type="button" class="btn btn-tertiary" id="btnCancelarEdicaoCartao" style="display:none;">Cancelar edição</button>
+        </div>
+
+        <div class="message is-hidden" id="msgCartao" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Meus cartões</h2>
+      <ul class="list" id="listaCartoes"></ul>
+      <p class="muted" id="cartoesVazio" style="display:none;">Nenhum cartão cadastrado.</p>
+    </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="container">
+          <p>Sem login • Dados salvos no seu navegador (localStorage).</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/core.js" defer></script>
+  <script src="../assets/js/layout.js" defer></script>
+  <script src="../assets/js/storage.js" defer></script>
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="../assets/js/pages/cartoes.js" defer></script>
+</body>
+</html>
+
+
+

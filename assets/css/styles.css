@@ -1,0 +1,465 @@
+/*
+  Controle Financeiro do Entregador (v1)
+  - Mobile-first
+  - Sem frameworks
+  - Componentes simples e reutilizáveis
+*/
+
+:root {
+  /* Base */
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --text: #101828;
+  --muted: #667085;
+  --border: #e4e7ec;
+
+  /* Brand */
+  --primary: #2c7be5;
+  --primary-2: #1a5bb8;
+  --danger: #d92d20;
+  --success: #12b76a;
+
+  /* Sidebar */
+  --sidebar-bg: #0b1220;
+  --sidebar-text: #eaecf0;
+  --sidebar-muted: rgba(234, 236, 240, 0.70);
+
+  /* Layout */
+  --shadow: 0 10px 30px rgba(16, 24, 40, 0.10);
+  --radius: 14px;
+  --max: 1100px;
+  --sidebar-w: 264px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a { color: inherit; }
+
+.container {
+  width: min(var(--max), calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-inner {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.sidebar-brand {
+  padding: 18px 16px 12px;
+}
+
+.sidebar-brand-title {
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.sidebar-brand-sub {
+  color: var(--sidebar-muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.sidebar-nav {
+  padding: 6px 10px 16px;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+
+.sidebar-sep {
+  height: 1px;
+  background: rgba(255,255,255,0.10);
+  margin: 10px 6px;
+}
+
+.sidebar-link {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--sidebar-text);
+  border: 1px solid transparent;
+}
+
+.sidebar-link:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+.sidebar-link.is-active {
+  background: rgba(44, 123, 229, 0.18);
+  border-color: rgba(44, 123, 229, 0.25);
+}
+
+.sidebar-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(234, 236, 240, 0.88);
+}
+
+.sidebar-label {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.app-content {
+  min-width: 0;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-title {
+  margin: 0;
+  padding: 16px 0 4px;
+  font-size: 18px;
+  letter-spacing: 0.2px;
+}
+
+.app-subtitle {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px;
+  margin: 14px 0;
+}
+
+.card-title {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.muted { color: var(--muted); font-size: 13px; }
+
+.grid-3 {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr;
+}
+
+.metric {
+  background: #f9fafb;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.metric-label { color: var(--muted); font-size: 12px; }
+.metric-value { font-size: 16px; font-weight: 700; margin-top: 6px; }
+.metric-highlight { border-color: rgba(44, 123, 229, 0.35); }
+
+.actions {
+  display: grid;
+  gap: 10px;
+}
+
+.btn, button.btn, button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(16, 24, 40, 0.10);
+  background: linear-gradient(180deg, rgba(44, 123, 229, 0.95), rgba(26, 91, 184, 0.95));
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.btn:hover, button:hover {
+  filter: brightness(1.05);
+}
+
+.btn:active, button:active {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  background: linear-gradient(180deg, rgba(54, 211, 153, 0.85), rgba(26, 180, 125, 0.85));
+}
+
+.btn-tertiary {
+  background: #f2f4f7;
+  color: #101828;
+}
+
+.btn-danger {
+  background: rgba(217, 45, 32, 0.92);
+  border-color: rgba(217, 45, 32, 0.92);
+  color: #fff;
+}
+
+.form {
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  outline: none;
+}
+
+textarea { resize: vertical; min-height: 84px; }
+
+input::placeholder, textarea::placeholder { color: rgba(16, 24, 40, 0.45); }
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.message {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #f9fafb;
+  font-size: 13px;
+}
+
+.message.is-hidden { display: none; }
+.message.success { border-color: rgba(54, 211, 153, 0.35); }
+.message.error { border-color: rgba(255, 90, 106, 0.40); }
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.list-item {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.list-item-title { font-weight: 700; }
+.list-item-sub { color: var(--muted); font-size: 13px; }
+.list-item-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.progress {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.10);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, rgba(44, 123, 229, 0.95), rgba(54, 211, 153, 0.95));
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.badge.danger {
+  border-color: rgba(255, 90, 106, 0.40);
+  color: rgba(255, 190, 200, 0.95);
+}
+
+.badge.success {
+  border-color: rgba(54, 211, 153, 0.35);
+  color: rgba(191, 255, 229, 0.95);
+}
+
+.table-wrap {
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+  background: rgba(255,255,255,0.02);
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  text-align: left;
+  font-size: 13px;
+}
+
+th { color: var(--muted); font-weight: 650; }
+
+.icon-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: #101828;
+  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+.icon-btn:hover { background: #f2f4f7; }
+
+.app-header .container {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.header-text {
+  min-width: 0;
+}
+
+.app-header .sidebar-toggle {
+  margin-top: 12px;
+}
+
+@media (min-width: 900px) {
+  .app-header .sidebar-toggle {
+    display: none;
+  }
+}
+
+.app-footer {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 18px 0 24px;
+}
+
+/* Breakpoint simples: melhora layout em telas maiores */
+@media (min-width: 720px) {
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .row { grid-template-columns: 1fr 1fr; }
+  .actions { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+/* Responsividade da sidebar */
+@media (max-width: 899px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--sidebar-w);
+    transform: translateX(-105%);
+    transition: transform 180ms ease;
+    z-index: 50;
+  }
+
+  body.sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 24, 40, 0.40);
+    z-index: 40;
+  }
+
+  body.sidebar-open .sidebar-overlay {
+    display: block;
+  }
+}
+
+
+
+

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contas • Financeiro do Entregador</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="app-content">
+      <header class="app-header">
+        <div class="container">
+          <h1 class="app-title">Contas</h1>
+          <p class="app-subtitle">Cadastre contas e acompanhe o saldo atual.</p>
+        </div>
+      </header>
+
+      <main class="container" data-page="contas">
+    <section class="card">
+      <h2 class="card-title" id="tituloFormConta">Adicionar conta</h2>
+
+      <form class="form" id="formConta">
+        <div class="row">
+          <label>
+            Banco
+            <input type="text" id="bancoConta" placeholder="Ex.: Nubank, Caixa, Itaú" required>
+          </label>
+          <label>
+            Nome da conta
+            <input type="text" id="nomeConta" placeholder="Ex.: Nubank PJ, Carteira" required>
+          </label>
+        </div>
+
+        <label>
+          Saldo atual (R$)
+          <input type="number" id="saldoConta" inputmode="decimal" step="0.01" placeholder="Ex.: 150,00" required>
+        </label>
+
+        <div class="row">
+          <button type="submit" class="btn" id="btnSalvarConta">Salvar</button>
+          <button type="button" class="btn btn-tertiary" id="btnCancelarEdicaoConta" style="display:none;">Cancelar edição</button>
+        </div>
+
+        <div class="message is-hidden" id="msgConta" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Minhas contas</h2>
+      <ul class="list" id="listaContas"></ul>
+      <p class="muted" id="contasVazio" style="display:none;">Nenhuma conta cadastrada.</p>
+    </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="container">
+          <p>Sem login • Dados salvos no seu navegador (localStorage).</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/core.js" defer></script>
+  <script src="../assets/js/layout.js" defer></script>
+  <script src="../assets/js/storage.js" defer></script>
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="../assets/js/pages/contas.js" defer></script>
+</body>
+</html>
+
+
+

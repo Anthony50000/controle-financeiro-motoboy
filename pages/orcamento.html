@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orçamento • Financeiro do Entregador</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="app-content">
+      <header class="app-header">
+        <div class="container">
+          <h1 class="app-title">Orçamento</h1>
+          <p class="app-subtitle">Planejado vs real por categoria, com indicadores de estouro.</p>
+        </div>
+      </header>
+
+      <main class="container" data-page="orcamento">
+    <section class="card">
+      <h2 class="card-title">Mês</h2>
+      <label>
+        Selecionar mês
+        <input type="month" id="mesOrcamento" required>
+      </label>
+      <div class="message is-hidden" id="msgOrcamento" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Orçamento de Receitas (por categoria)</h2>
+      <form class="form" id="formAddReceitaCat">
+        <div class="row">
+          <label>
+            Categoria
+            <input type="text" id="catReceitaOrc" placeholder="Ex.: Delivery, Extra, Bônus" required>
+          </label>
+          <label>
+            Planejado (R$)
+            <input type="number" id="valReceitaOrc" inputmode="decimal" step="0.01" placeholder="Ex.: 2500,00" required>
+          </label>
+        </div>
+        <button class="btn btn-tertiary" type="submit">Adicionar categoria</button>
+      </form>
+      <ul class="list" id="listaReceitaOrc"></ul>
+      <p class="muted" id="receitaOrcVazio" style="display:none;">Nenhuma categoria planejada.</p>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Orçamento de Despesas (por categoria)</h2>
+      <form class="form" id="formAddDespesaCat">
+        <div class="row">
+          <label>
+            Categoria
+            <input type="text" id="catDespesaOrc" placeholder="Ex.: Combustível, Manutenção" required>
+          </label>
+          <label>
+            Planejado (R$)
+            <input type="number" id="valDespesaOrc" inputmode="decimal" step="0.01" placeholder="Ex.: 900,00" required>
+          </label>
+        </div>
+        <button class="btn btn-tertiary" type="submit">Adicionar categoria</button>
+      </form>
+      <ul class="list" id="listaDespesaOrc"></ul>
+      <p class="muted" id="despesaOrcVazio" style="display:none;">Nenhuma categoria planejada.</p>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Planejado vs Real (categorias)</h2>
+      <p class="muted">Indicador visual: se o real for maior que o planejado, aparece como “estourado”.</p>
+      <div class="table-wrap">
+        <table aria-label="Tabela de orçamento por categoria">
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Categoria</th>
+              <th>Planejado</th>
+              <th>Real</th>
+              <th>Restante</th>
+              <th>%</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyOrcamento"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Gráfico: Planejado vs Real (Top categorias)</h2>
+      <div style="height: 240px;">
+        <canvas id="chartOrcamento" style="width: 100%; height: 240px;"></canvas>
+      </div>
+    </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="container">
+          <p>Sem login • Dados salvos no seu navegador (localStorage).</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/core.js" defer></script>
+  <script src="../assets/js/layout.js" defer></script>
+  <script src="../assets/js/storage.js" defer></script>
+  <script src="../assets/js/reports.js" defer></script>
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/pages/orcamento.js" defer></script>
+</body>
+</html>
+
+
+

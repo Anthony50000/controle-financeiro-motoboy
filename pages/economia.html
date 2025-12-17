@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Economia • Financeiro do Entregador</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="app-content">
+      <header class="app-header">
+        <div class="container">
+          <h1 class="app-title">Economia</h1>
+          <p class="app-subtitle">Taxa de economia e evolução ao longo do tempo.</p>
+        </div>
+      </header>
+
+      <main class="container" data-page="economia">
+    <section class="card">
+      <h2 class="card-title">Período</h2>
+      <form class="form" id="formEconomia">
+        <div class="row">
+          <label>
+            Início
+            <input type="date" id="inicioEconomia" required>
+          </label>
+          <label>
+            Fim
+            <input type="date" id="fimEconomia" required>
+          </label>
+        </div>
+        <div class="row">
+          <button class="btn" type="submit">Aplicar</button>
+          <button class="btn btn-tertiary" type="button" id="btnHojeEconomia">Últimos 30 dias</button>
+        </div>
+        <div class="message is-hidden" id="msgEconomia" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Resumo do período</h2>
+      <div class="grid-3">
+        <div class="metric">
+          <div class="metric-label">Receitas</div>
+          <div class="metric-value" id="eReceitas">R$ 0,00</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Despesas pagas</div>
+          <div class="metric-value" id="eDespesasPagas">R$ 0,00</div>
+        </div>
+        <div class="metric metric-highlight">
+          <div class="metric-label">Economia</div>
+          <div class="metric-value" id="eEconomia">R$ 0,00</div>
+          <div class="muted" id="eTaxa">0% de economia</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Evolução (mensal)</h2>
+      <p class="muted">Linha: economia mensal (receitas - despesas pagas).</p>
+      <div style="height: 240px;">
+        <canvas id="chartEconomia" style="width: 100%; height: 240px;"></canvas>
+      </div>
+    </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="container">
+          <p>Sem login • Dados salvos no seu navegador (localStorage).</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/core.js" defer></script>
+  <script src="../assets/js/layout.js" defer></script>
+  <script src="../assets/js/storage.js" defer></script>
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/pages/economia.js" defer></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metas • Financeiro do Entregador</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="app-content">
+      <header class="app-header">
+        <div class="container">
+          <h1 class="app-title">Metas</h1>
+          <p class="app-subtitle">Acompanhe o progresso automaticamente com base no seu saldo.</p>
+        </div>
+      </header>
+
+      <main class="container" data-page="metas">
+    <section class="card">
+      <h2 class="card-title">Criar meta</h2>
+
+      <form class="form" id="formMeta">
+        <label>
+          Nome da meta
+          <input type="text" id="nomeMeta" placeholder="Ex.: Trocar pneus, Reserva, Quitar cartão" required>
+        </label>
+
+        <div class="row">
+          <label>
+            Valor alvo (R$)
+            <input type="number" id="valorMeta" inputmode="decimal" step="0.01" placeholder="Ex.: 500,00" required>
+          </label>
+          <label>
+            Conta (opcional)
+            <select id="contaMeta">
+              <option value="">Todas</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>
+            Início
+            <input type="date" id="inicioMeta" required>
+          </label>
+          <label>
+            Fim (opcional)
+            <input type="date" id="fimMeta">
+          </label>
+        </div>
+
+        <div class="row">
+          <button type="submit" class="btn">Salvar meta</button>
+          <button type="button" class="btn btn-tertiary" id="btnLimparMeta">Limpar</button>
+        </div>
+
+        <div class="message is-hidden" id="msgMeta" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Minhas metas</h2>
+      <ul class="list" id="listaMetas"></ul>
+      <p class="muted" id="metasVazio" style="display:none;">Nenhuma meta cadastrada.</p>
+    </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="container">
+          <p>Sem login • Dados salvos no seu navegador (localStorage).</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/core.js" defer></script>
+  <script src="../assets/js/layout.js" defer></script>
+  <script src="../assets/js/storage.js" defer></script>
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="../assets/js/pages/metas.js" defer></script>
+</body>
+</html>
+
+
+

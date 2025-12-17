@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatórios • Controle Financeiro do Entregador</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="app-content">
+      <header class="app-header">
+        <div class="container">
+          <h1 class="app-title">Relatórios</h1>
+          <p class="app-subtitle">Resumos por período, categorias e desempenho.</p>
+        </div>
+      </header>
+
+      <main class="container" data-page="relatorios">
+    <section class="card">
+      <h2 class="card-title">Filtro de período</h2>
+
+      <div class="actions" style="grid-template-columns: 1fr 1fr 1fr;">
+        <button class="btn btn-tertiary" type="button" id="btnHoje">Hoje</button>
+        <button class="btn btn-tertiary" type="button" id="btnSemana">Últimos 7 dias</button>
+        <button class="btn btn-tertiary" type="button" id="btnMes">Este mês</button>
+      </div>
+
+      <form class="form" id="formPeriodo" style="margin-top: 10px;">
+        <div class="row">
+          <label>
+            Início
+            <input type="date" id="startDate" required>
+          </label>
+          <label>
+            Fim
+            <input type="date" id="endDate" required>
+          </label>
+        </div>
+        <div class="row">
+          <button class="btn" type="submit">Aplicar</button>
+          <button class="btn btn-tertiary" type="button" id="btnLimparFiltro">Limpar</button>
+        </div>
+        <div class="message is-hidden" id="msgRelatorios" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Resumo do período selecionado</h2>
+
+      <div class="grid-3">
+        <div class="metric">
+          <div class="metric-label">Receitas</div>
+          <div class="metric-value" id="periodGanhos">R$ 0,00</div>
+          <div class="muted" id="periodReceitasCount">0 receitas</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Despesas</div>
+          <div class="metric-value" id="periodDespesas">R$ 0,00</div>
+          <div class="muted" id="periodDespesasCount">0 despesas</div>
+        </div>
+        <div class="metric metric-highlight">
+          <div class="metric-label">Saldo</div>
+          <div class="metric-value" id="periodLucro">R$ 0,00</div>
+          <div class="muted">Receitas - Despesas</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Categorias (período selecionado)</h2>
+      <div class="row">
+        <div>
+          <p class="muted">Receitas por categoria (%)</p>
+          <div style="height: 200px;">
+            <canvas id="chartReceitasPeriodo" style="width: 100%; height: 200px;"></canvas>
+          </div>
+        </div>
+        <div>
+          <p class="muted">Despesas por categoria (%)</p>
+          <div style="height: 200px;">
+            <canvas id="chartDespesasPeriodo" style="width: 100%; height: 200px;"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Saldo por dia (gráfico)</h2>
+      <p class="muted">Barras verdes = saldo positivo, barras vermelhas = saldo negativo.</p>
+      <div style="height: 220px;">
+        <canvas id="chartLucroDia" style="width: 100%; height: 220px;"></canvas>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Detalhamento diário</h2>
+      <div class="table-wrap">
+        <table aria-label="Tabela de resumo diário">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Receitas</th>
+              <th>Despesas</th>
+              <th>Saldo</th>
+              <th>Registros</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyDiario"></tbody>
+        </table>
+      </div>
+      <p class="muted" id="diarioVazio" style="display:none;">Sem dados para o período selecionado.</p>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Resumo semanal (últimas 4 semanas)</h2>
+      <p class="muted">Semana considerada de segunda a domingo.</p>
+      <div class="table-wrap">
+        <table aria-label="Tabela de resumo semanal">
+          <thead>
+            <tr>
+              <th>Semana</th>
+              <th>Receitas</th>
+              <th>Despesas</th>
+              <th>Saldo</th>
+            </tr>
+          </thead>
+          <tbody id="tbodySemanal"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Resumo mensal (últimos 6 meses)</h2>
+      <div class="table-wrap">
+        <table aria-label="Tabela de resumo mensal">
+          <thead>
+            <tr>
+              <th>Mês</th>
+              <th>Receitas</th>
+              <th>Despesas</th>
+              <th>Saldo</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyMensal"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Exportação</h2>
+      <p class="muted">Exporta os registros completos (receitas e despesas) em CSV/JSON.</p>
+      <div class="actions" style="grid-template-columns: 1fr 1fr;">
+        <button class="btn btn-tertiary" type="button" id="exportCSV">Exportar CSV</button>
+        <button class="btn btn-tertiary" type="button" id="exportJSON">Exportar JSON</button>
+      </div>
+    </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="container">
+          <p>Sem login • Dados salvos no seu navegador (localStorage).</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/core.js" defer></script>
+  <script src="../assets/js/layout.js" defer></script>
+  <script src="../assets/js/storage.js" defer></script>
+  <script src="../assets/js/reports.js" defer></script>
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/pages/relatorios.js" defer></script>
+</body>
+</html>
+
+

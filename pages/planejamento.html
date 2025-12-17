@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planejamento Financeiro • Financeiro do Entregador</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="app-content">
+      <header class="app-header">
+        <div class="container">
+          <h1 class="app-title">Planejamento</h1>
+          <p class="app-subtitle">Defina metas mensais de receitas, despesas e economia.</p>
+        </div>
+      </header>
+
+      <main class="container" data-page="planejamento">
+    <section class="card">
+      <h2 class="card-title">Planejar mês</h2>
+
+      <form class="form" id="formPlanejamento">
+        <label>
+          Mês
+          <input type="month" id="mesPlanejamento" required>
+        </label>
+
+        <div class="row">
+          <label>
+            Receita esperada (R$)
+            <input type="number" id="receitaEsperada" inputmode="decimal" step="0.01" placeholder="Ex.: 3500,00" required>
+          </label>
+          <label>
+            Despesa esperada (R$)
+            <input type="number" id="despesaEsperada" inputmode="decimal" step="0.01" placeholder="Ex.: 1800,00" required>
+          </label>
+        </div>
+
+        <label>
+          Economia desejada (R$)
+          <input type="number" id="economiaDesejada" inputmode="decimal" step="0.01" placeholder="Ex.: 500,00" required>
+        </label>
+
+        <div class="row">
+          <button type="submit" class="btn">Salvar planejamento</button>
+          <button type="button" class="btn btn-tertiary" id="btnCarregarPlanejamento">Carregar do mês</button>
+        </div>
+
+        <div class="message is-hidden" id="msgPlanejamento" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Resultado do planejamento</h2>
+      <div class="grid-3">
+        <div class="metric">
+          <div class="metric-label">Saldo do orçamento</div>
+          <div class="metric-value" id="saldoOrcamento">R$ 0,00</div>
+          <div class="muted">Receita - Despesa - Economia</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Falta para economizar</div>
+          <div class="metric-value" id="faltaEconomia">R$ 0,00</div>
+          <div class="muted">Para atingir economia desejada</div>
+        </div>
+        <div class="metric metric-highlight">
+          <div class="metric-label">Situação</div>
+          <div class="metric-value" id="statusPlanejamento">OK</div>
+          <div class="muted">Equilíbrio do mês</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Planejado vs Real (mês)</h2>
+      <p class="muted">Comparação simples do que foi planejado com o que aconteceu (baseado em lançamentos).</p>
+      <div style="height: 240px;">
+        <canvas id="chartPlanejadoReal" style="width: 100%; height: 240px;"></canvas>
+      </div>
+    </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="container">
+          <p>Sem login • Dados salvos no seu navegador (localStorage).</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/core.js" defer></script>
+  <script src="../assets/js/layout.js" defer></script>
+  <script src="../assets/js/storage.js" defer></script>
+  <script src="../assets/js/reports.js" defer></script>
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="../assets/js/charts.js" defer></script>
+  <script src="../assets/js/pages/planejamento.js" defer></script>
+</body>
+</html>
+
+
+
